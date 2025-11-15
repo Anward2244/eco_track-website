@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTrack - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=nest_eco_leaf" />
+
+    <style>
+        /* ====================================
+           LOGIN PAGE SPECIFIC STYLES
+           ==================================== */
+
+        /* Center the login box vertically and horizontally */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: rgb(50, 182, 50); /* Your light background color */
+            /* Use a clean, readable font for the whole page */
+            font-family: 'Lato', sans-serif;
+            color: #145214; /* Your dark text color */
+        }
+        
+        /* Login Container Styling */
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            /* Soft shadow */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .login-container h1 {
+            color: #1b5e20; /* Your dark green */
+            font-size: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        #info{
+            font-size: 14px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: gray;
+        }
+        /* Input Field Styling */
+        .login-container input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #c8e6c9; /* Light green border */
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .login-container input:focus {
+            border-color: #2e7d32; /* Medium green focus highlight */
+            outline: none;
+        }
+
+        /* Link/Signup Text Styling */
+        .login-container p {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-container p a {
+            color: #2e7d32; /* Medium green link color */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .login-container p a:hover {
+            color: #1b5e20;
+            text-decoration: underline;
+        }
+        
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Override button color from style.css to use the gold accent */
+        .btn {
+            background: orange !important;
+            color: #145214 !important; /* Dark text on gold */
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+        }
+        .btn:hover {
+            background: rgb(75, 75, 231) !important; /* Slightly dblarker gold */
+            color: white  !important;
+        }
+        svg{
+            background-color: #288128;
+            padding: 10px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <svg xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="#e3e3e3"><path d="M480-160q-56 0-105.5-17.5T284-227l-56 55q-11 11-28 11t-28-11q-11-11-11-28t11-28l55-55q-32-41-49.5-91T160-480q0-134 93-227t227-93h320v320q0 134-93 227t-227 93Zm0-80q100 0 170-70t70-170v-240H480q-100 0-170 70t-70 170q0 39 12 74.5t33 64.5l207-207q11-11 28-11t28 11q12 12 12 28.5T548-491L341-284q29 21 64.5 32.5T480-240Zm0-240Z"/></svg>
+        <h1>EcoTrack</h1>
+        <p id="info">Sign in to track your eco-friendly activities</p>
+        
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" class="btn">Log In</button>
+        </form>
+
+        <p>Don't have an account? <a href="#">Sign Up</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // 1. Prevent the form from submitting normally (which would refresh the page)
+            event.preventDefault();
+            
+            // 2. Disable the button and change text for feedback
+            const btn = event.target.querySelector('.btn');
+            btn.textContent = 'Logging In...';
+            btn.disabled = true;
+
+            // 3. SIMULATED LOGIN: Wait half a second and redirect to the main page
+            setTimeout(() => {
+                window.location.href = 'index.html'; 
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
